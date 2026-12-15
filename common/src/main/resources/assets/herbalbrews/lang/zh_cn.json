@@ -1,6 +1,6 @@
 {
   "_comment": "为了维护方便，本文件按字母序重排本地化键，而不遵循en_us的原有顺序",
-  "_credit.zh_cn.translators": "sillymoon, Laozhu_MC, aspirin-zeta",
+  "_credits.translators.zh_cn": "sillymoon, Laozhu_MC, aspirin-zeta",
   "advancements.herbalbrews.all_effects": "神农尝百草",
   "advancements.herbalbrews.all_effects.desc": "同时体验所有酿饮给予的强烈药效。",
   "block.herbalbrews.black_tea_block": "红茶",
