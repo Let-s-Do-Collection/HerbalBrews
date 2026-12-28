@@ -1,5 +1,8 @@
 package net.satisfy.herbalbrews.client;
 
+import net.satisfy.foundation.client.creative.CreativeTabTooltips;
+import net.satisfy.foundation.rarity.FoundationRarity;
+import net.satisfy.herbalbrews.core.registry.TabRegistry;
 import dev.architectury.platform.Platform;
 import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
@@ -21,6 +24,7 @@ import static net.satisfy.herbalbrews.core.registry.ObjectRegistry.*;
 @Environment(EnvType.CLIENT)
 public class HerbalbrewsClient {
     public static void onInitializeClient() {
+        CreativeTabTooltips.register(TabRegistry.HERBALBREWS_TAB.getKey(), FoundationRarity.solid("herbalbrews:herb", 0x8CC56E));
         RenderTypeRegistry.register(RenderType.cutout(),
                 LAVENDER.get(), WILD_COFFEE_PLANT.get(), WILD_ROOIBOS_PLANT.get(),
                 WILD_YERBA_MATE_PLANT.get(), HIBISCUS.get(), HIBISCUS_TEA_BLOCK.get(),

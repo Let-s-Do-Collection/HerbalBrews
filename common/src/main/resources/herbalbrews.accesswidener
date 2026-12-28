@@ -3,3 +3,4 @@ accessible    class    net/minecraft/world/food/FoodProperties
 accessible method net/minecraft/world/food/FoodProperties <init> (IFZFLjava/util/Optional;Ljava/util/List;)V
 accessible method net/minecraft/tags/ItemTags bind (Ljava/lang/String;)Lnet/minecraft/tags/TagKey;
 accessible field net/minecraft/world/effect/MobEffectInstance duration I
+accessible field net/minecraft/world/entity/LivingEntity lastDamageStamp J

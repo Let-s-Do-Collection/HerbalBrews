@@ -19,5 +19,5 @@
     "id": "herbalbrews:hibiscus_tea"
   },
   "effect": "herbalbrews:lifeleech",
-  "effect_duration": 1800
+  "effect_duration": 3600
 }

@@ -15,6 +15,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -99,8 +100,12 @@ public class JugBlock extends Block implements EntityBlock {
         } else {
             if (!jug.getDrinks().isEmpty()) {
                 int duration = PlatformHelper.getJugEffectDuration();
+                int bottles = jug.getDrinks().size();
                 jug.applyEffects(player, duration);
                 jug.clearDrinks();
+                if (!player.hasInfiniteMaterials()) {
+                    player.getInventory().placeItemBackInInventory(new ItemStack(Items.GLASS_BOTTLE, bottles));
+                }
                 level.setBlock(blockPos, blockState.setValue(FILL_STAGE, 0), 3);
                 level.playSound(null, blockPos, SoundEvents.HONEY_DRINK, SoundSource.BLOCKS, 1.0f, 1.0f);
                 return ItemInteractionResult.SUCCESS;

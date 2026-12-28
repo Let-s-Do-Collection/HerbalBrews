@@ -6,48 +6,42 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import java.util.List;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class ToughEffect extends MobEffect {
+    private static final float HEALTH_THRESHOLD = 8.0F;
+    private static final int PROTECTION_TICKS = 100;
+
+    private final Map<UUID, Long> lastTriggered = new HashMap<>();
+
     public ToughEffect() {
         super(MobEffectCategory.NEUTRAL, 0x00FF00);
     }
 
     @Override
     public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-        if (entity instanceof Player player && isAffectedEntity(player)) {
-            Level world = player.level();
-            double radius = 10.0;
-            List<Player> nearbyPlayers = world.getEntitiesOfClass(Player.class, player.getBoundingBox().inflate(radius));
-            int playerCount = nearbyPlayers.size() - 1;
-            if (playerCount < 0) playerCount = 0;
-            int finalAmplifier = calculateFinalAmplifier(playerCount);
-            if (player.getHealth() <= 8.0F && finalAmplifier > 0) {
-                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, finalAmplifier, false, false, false));
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, finalAmplifier, false, false, false));
-            }
+        if (!entity.level().isClientSide && entity instanceof Player player && player.isAlive() && !player.isCreative()
+                && player.getHealth() <= HEALTH_THRESHOLD && isReady(player, amplifier)) {
+            lastTriggered.put(player.getUUID(), player.level().getGameTime());
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, PROTECTION_TICKS, 1, false, false, false));
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, PROTECTION_TICKS, 1, false, false, false));
         }
-        return super.applyEffectTick(entity, amplifier);
+        return true;
     }
 
-    private int calculateFinalAmplifier(int playerCount) {
-        float baseAmplifier = 1.0f;
-        float reductionPerPlayer = 0.1f;
-        float calculatedAmplifier = baseAmplifier - (playerCount * reductionPerPlayer);
-        if (calculatedAmplifier < 0) {
-            calculatedAmplifier = 0;
-        }
-        int finalAmplifier = Math.round(calculatedAmplifier);
-        return Math.max(0, Math.min(finalAmplifier, 3));
-    }
-
-    private boolean isAffectedEntity(Player player) {
-        return player.isAlive() && !player.isCreative();
+    private boolean isReady(Player player, int amplifier) {
+        Long last = lastTriggered.get(player.getUUID());
+        if (last == null) return true;
+        long elapsed = player.level().getGameTime() - last;
+        int pauseTicks = amplifier > 0 ? 200 : 400;
+        return elapsed < 0 || elapsed >= PROTECTION_TICKS + pauseTicks;
     }
 
     @Override
-    public boolean shouldApplyEffectTickThisTick(int duration, int j) {
-        return duration % 100 == 0;
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+        return true;
     }
 }

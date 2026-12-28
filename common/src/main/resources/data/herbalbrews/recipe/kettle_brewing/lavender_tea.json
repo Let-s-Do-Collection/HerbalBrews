@@ -19,5 +19,5 @@
     "id": "herbalbrews:lavender_tea"
   },
   "effect": "herbalbrews:feral",
-  "effect_duration": 1800
+  "effect_duration": 3600
 }

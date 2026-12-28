@@ -1,3 +1,38 @@
+[1.2.0]
+
+**Changed**
+* Drinks are now placed with Shift + Right-Click, a normal Right-Click drinks them
+* Drinks now affect the player who drinks them, regardless of how many players are nearby
+* Most drinks now last 3 minutes, Milk Coffee 4 minutes and Rooibos Tea 30 seconds
+* Balanced: grants 4 absorption hearts, renewed after 10 seconds without taking damage
+* Tough: takes effect immediately at low health for 5 seconds, followed by a 20 second pause
+* Feral: grants +3 attack damage and +2 hearts
+* Lifeleech: deals real damage, so monsters die normally and drop their loot. Heals up to 2 hearts per pulse
+* Bonding: grants 2 absorption hearts and heals players with Bonding while they are close to each other
+* Deeprush: grants Haste I to III depending on depth
+
+**Fixed**
+* Coffee, Milk Coffee and Yerba Mate Tea having no effect on the player drinking them
+* The last drink of a stack having no effect
+* Lifeleech being passed back and forth between players endlessly
+* Luck bonus of Oolong Tea remaining after the effect ended
+* Lavender Tea and Oolong Tea interfering with Strength, Health Boost and Luck
+* Glass Bottles not being returned after drinking, a Jug returns one per drink once it is emptied (#1208)
+* Drinks from other sources than the Tea Kettle, e.g. Create recipes, having no effect
+* Tea Kettle merging drinks with different effects into one stack
+* Effect ids of Tea Kettle recipes being sent to clients with the wrong namespace
+
+***
+[1.1.5]
+
+**Fixed**
+* Armor and clothing no longer stack, each piece takes its own slot
+
+**Changed**
+* Foundation is no longer bundled inside the mod. It is now a separate required download, Modrinth and CurseForge install it automatically
+* The creative tab tooltip now has a colored frame and shows the mod id, like the other Let's Do mods
+
+***
 [1.1.4]
 
 **Fixed**

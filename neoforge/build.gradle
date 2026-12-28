@@ -37,19 +37,17 @@ repositories {
 dependencies {
     neoForge "net.neoforged:neoforge:${rootProject.forge_version}"
     modApi "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
+    modImplementation("maven.modrinth:lets-do-foundation:${rootProject.foundation_version}-neoforge") { transitive = false }
     modImplementation "me.shedaniel:RoughlyEnoughItems-neoforge:$rei_version"
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionNeoForge")) { transitive = false }
 }
 
-tasks.withType(ProcessResources).configureEach {
-    var replaceProperties = [
-            mod_version            : mod_version,
-    ]
-    inputs.properties replaceProperties
+processResources {
+    inputs.property "version", project.version
 
-    filesMatching(['META-INF/neoforge.mods.toml']) {
-        expand replaceProperties
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand "version": project.version
     }
 }
 
@@ -104,6 +102,7 @@ modrinth {
     additionalFiles = [tasks.sourcesJar.archiveFile]
 
     dependencies {
+        required.project "lets-do-foundation"
         required.project "architectury-api"
     }
 }
@@ -120,6 +119,7 @@ tasks.register("curseforge951221", net.darkhax.curseforgegradle.TaskPublishCurse
     mainFile.addGameVersion(rootProject.minecraft_version)
     mainFile.addModLoader("NeoForge")
     mainFile.addEnvironment("Client", "Server")
+    mainFile.addRequirement("lets-do-foundation")
     mainFile.addRequirement("architectury-api")
 }
 

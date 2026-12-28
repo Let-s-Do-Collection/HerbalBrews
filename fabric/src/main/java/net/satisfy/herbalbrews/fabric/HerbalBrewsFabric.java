@@ -6,7 +6,6 @@ import net.fabricmc.api.ModInitializer;
 import net.satisfy.herbalbrews.HerbalBrews;
 import net.satisfy.herbalbrews.fabric.core.config.HerbalBrewsFabricConfig;
 import net.satisfy.herbalbrews.fabric.core.world.HerbalbrewBiomeModification;
-import net.satisfy.herbalbrews.core.registry.CompostableRegistry;
 
 public class HerbalBrewsFabric implements ModInitializer {
     @Override
@@ -14,7 +13,6 @@ public class HerbalBrewsFabric implements ModInitializer {
         AutoConfig.register(HerbalBrewsFabricConfig.class, GsonConfigSerializer::new);
 
         HerbalBrews.init();
-        CompostableRegistry.registerCompostable();
         HerbalbrewBiomeModification.init();
     }
 }

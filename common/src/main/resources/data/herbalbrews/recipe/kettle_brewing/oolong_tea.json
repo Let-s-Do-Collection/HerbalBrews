@@ -16,5 +16,5 @@
     "id": "herbalbrews:oolong_tea"
   },
   "effect": "herbalbrews:fortune",
-  "effect_duration": 1800
+  "effect_duration": 3600
 }
