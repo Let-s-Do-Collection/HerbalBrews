@@ -39,6 +39,17 @@ allprojects {
         exclusiveContent {
             forRepository {
                 maven {
+                    name = "Let's Do Maven"
+                    url = "https://raw.githubusercontent.com/Let-s-Do-Collection/Foundation/1.21.1/maven"
+                }
+            }
+            filter {
+                includeGroup "net.satisfy.foundation"
+            }
+        }
+        exclusiveContent {
+            forRepository {
+                maven {
                     name = "Modrinth"
                     url = "https://api.modrinth.com/maven"
                 }
@@ -70,4 +81,20 @@ allprojects {
     java {
         withSourcesJar()
     }
+}
+
+tasks.register("publishModrinth") {
+    group = "publishing"
+    dependsOn([":fabric", ":neoforge"].collect { path -> project(path).tasks.matching { it.name == "modrinth" } })
+    dependsOn ":fabric:modrinthSyncBody"
+}
+
+tasks.register("publishCurseForge") {
+    group = "publishing"
+    dependsOn([":fabric", ":neoforge"].collect { path -> project(path).tasks.matching { it.name.startsWith("curseforge") } })
+}
+
+tasks.register("publishAll") {
+    group = "publishing"
+    dependsOn "publishModrinth", "publishCurseForge"
 }

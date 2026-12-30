@@ -3,7 +3,10 @@ package net.satisfy.herbalbrews.core.registry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.Registrar;
 import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
@@ -68,17 +71,17 @@ public class ObjectRegistry {
     public static final RegistrySupplier<Block> HIBISCUS_TEA_BLOCK = registerWithoutItem("hibiscus_tea_block", () -> new TeaCupBlock(getTeaSettings()));
     public static final RegistrySupplier<Block> MILK_COFFEE_BLOCK = registerWithoutItem("milk_coffee_block", () -> new TeaCupBlock(getTeaSettings()));
     public static final RegistrySupplier<Block> COFFEE_BLOCK = registerWithoutItem("coffee_block", () -> new TeaCupBlock(getTeaSettings()));
-    public static final RegistrySupplier<Item> GREEN_TEA = registerItem("green_tea", () -> new DrinkBlockItem(GREEN_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> BLACK_TEA = registerItem("black_tea", () -> new DrinkBlockItem(BLACK_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> LAVENDER_TEA = registerItem("lavender_tea", () -> new DrinkBlockItem(LAVENDER_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> YERBA_MATE_TEA = registerItem("yerba_mate_tea", () -> new DrinkBlockItem(YERBA_MATE_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> OOLONG_TEA = registerItem("oolong_tea", () -> new DrinkBlockItem(OOLONG_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> ROOIBOS_TEA = registerItem("rooibos_tea", () -> new DrinkBlockItem(ROOIBOS_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> HIBISCUS_TEA = registerItem("hibiscus_tea", () -> new DrinkBlockItem(HIBISCUS_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> MILK_COFFEE = registerItem("milk_coffee", () -> new DrinkBlockItem(MILK_COFFEE_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> COFFEE = registerItem("coffee", () -> new DrinkBlockItem(COFFEE_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build())));
-    public static final RegistrySupplier<Item> WITCH_HAT = registerItem("witch_hat", () -> new HatItem(ArmorMaterials.LEATHER, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC), HerbalBrewsIdentifier.identifier("textures/models/armor/witch_hat.png")));
-    public static final RegistrySupplier<Item> TOP_HAT = registerItem("top_hat", () -> new HatItem(ArmorMaterials.LEATHER, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC), HerbalBrewsIdentifier.identifier("textures/models/armor/top_hat.png")));
+    public static final RegistrySupplier<Item> GREEN_TEA = registerItem("green_tea", () -> new DrinkBlockItem(GREEN_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.BALANCED, 3600)));
+    public static final RegistrySupplier<Item> BLACK_TEA = registerItem("black_tea", () -> new DrinkBlockItem(BLACK_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.TOUGH, 3600)));
+    public static final RegistrySupplier<Item> LAVENDER_TEA = registerItem("lavender_tea", () -> new DrinkBlockItem(LAVENDER_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.FERAL, 3600)));
+    public static final RegistrySupplier<Item> YERBA_MATE_TEA = registerItem("yerba_mate_tea", () -> new DrinkBlockItem(YERBA_MATE_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.BONDING, 3600)));
+    public static final RegistrySupplier<Item> OOLONG_TEA = registerItem("oolong_tea", () -> new DrinkBlockItem(OOLONG_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.FORTUNE, 3600)));
+    public static final RegistrySupplier<Item> ROOIBOS_TEA = registerItem("rooibos_tea", () -> new DrinkBlockItem(ROOIBOS_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(MobEffects.REGENERATION::value, 600)));
+    public static final RegistrySupplier<Item> HIBISCUS_TEA = registerItem("hibiscus_tea", () -> new DrinkBlockItem(HIBISCUS_TEA_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.LIFELEECH, 3600)));
+    public static final RegistrySupplier<Item> MILK_COFFEE = registerItem("milk_coffee", () -> new DrinkBlockItem(MILK_COFFEE_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.DEEPRUSH, 4800)));
+    public static final RegistrySupplier<Item> COFFEE = registerItem("coffee", () -> new DrinkBlockItem(COFFEE_BLOCK.get(), getSettings().food(new FoodProperties.Builder().nutrition(Foods.SWEET_BERRIES.nutrition()).saturationModifier(Foods.SWEET_BERRIES.saturation()).alwaysEdible().build()), () -> drinkEffect(EffectRegistry.DEEPRUSH, 3600)));
+    public static final RegistrySupplier<Item> WITCH_HAT = registerItem("witch_hat", () -> new HatItem(ArmorMaterials.LEATHER, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC).stacksTo(1), HerbalBrewsIdentifier.identifier("textures/models/armor/witch_hat.png")));
+    public static final RegistrySupplier<Item> TOP_HAT = registerItem("top_hat", () -> new HatItem(ArmorMaterials.LEATHER, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC).stacksTo(1), HerbalBrewsIdentifier.identifier("textures/models/armor/top_hat.png")));
     public static final RegistrySupplier<Block> HERBALBREWS_BANNER = registerWithItem("herbalbrews_banner", () -> new CompletionistBannerBlock(BlockBehaviour.Properties.of().strength(1F).instrument(NoteBlockInstrument.BASS).noCollission().sound(SoundType.WOOD)));
     public static final RegistrySupplier<Block> HERBALBREWS_WALL_BANNER = registerWithoutItem("herbalbrews_wall_banner", () -> new CompletionistWallBannerBlock(BlockBehaviour.Properties.of().strength(1F).instrument(NoteBlockInstrument.BASS).noCollission().sound(SoundType.WOOD)));
     public static final RegistrySupplier<Block> POTTED_LAVENDER = registerWithoutItem("potted_lavender", () -> new FlowerPotBlock(LAVENDER.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT)));
@@ -114,6 +117,10 @@ public class ObjectRegistry {
 
     public static <T extends Item> RegistrySupplier<T> registerItem(String path, Supplier<T> itemSupplier) {
         return HerbalBrewsUtil.registerItem(ITEMS, ITEM_REGISTRAR, HerbalBrewsIdentifier.identifier(path), itemSupplier);
+    }
+
+    private static MobEffectInstance drinkEffect(Supplier<MobEffect> effect, int duration) {
+        return new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect.get()), duration);
     }
 
     private static BlockBehaviour.Properties getTeaSettings() {

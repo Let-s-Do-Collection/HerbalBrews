@@ -1,28 +1,28 @@
 package net.satisfy.herbalbrews.core.registry;
 
-import net.minecraft.world.level.block.ComposterBlock;
+import net.satisfy.foundation.compostable.FoundationCompostables;
 
 public class CompostableRegistry {
     public static void registerCompostable() {
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.TEA_LEAF_CRATE.get().asItem(), 2.5f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.GREEN_TEA_LEAF_BLOCK.get().asItem(), 0.8f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.BLACK_TEA_LEAF_BLOCK.get().asItem(), 0.8f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.MIXED_TEA_LEAF_BLOCK.get().asItem(), 0.8f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.OOLONG_TEA_LEAF_BLOCK.get().asItem(), 0.8f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.DRIED_OUT_GREEN_TEA_LEAF_BLOCK.get().asItem(), 0.8f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.DRIED_GREEN_TEA.get(), 0.2f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.GREEN_TEA_LEAF.get(), 0.2f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.YERBA_MATE_LEAF.get(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.COFFEE_BEANS.get().asItem(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.TEA_BLOSSOM.get().asItem(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.ROOIBOS_LEAF.get(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.WILD_COFFEE_PLANT.get().asItem(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.WILD_ROOIBOS_PLANT.get().asItem(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.WILD_YERBA_MATE_PLANT.get().asItem(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.HIBISCUS.get().asItem(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.LAVENDER.get().asItem(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.LAVENDER_BLOSSOM.get(), 0.3f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.DRIED_OOLONG_TEA.get(), 0.5f);
-        ComposterBlock.COMPOSTABLES.put(ObjectRegistry.DRIED_BLACK_TEA.get(), 0.5f);
+        FoundationCompostables.register(2.5F, ObjectRegistry.TEA_LEAF_CRATE);
+        FoundationCompostables.register(0.8F, ObjectRegistry.GREEN_TEA_LEAF_BLOCK);
+        FoundationCompostables.register(0.8F, ObjectRegistry.BLACK_TEA_LEAF_BLOCK);
+        FoundationCompostables.register(0.8F, ObjectRegistry.MIXED_TEA_LEAF_BLOCK);
+        FoundationCompostables.register(0.8F, ObjectRegistry.OOLONG_TEA_LEAF_BLOCK);
+        FoundationCompostables.register(0.8F, ObjectRegistry.DRIED_OUT_GREEN_TEA_LEAF_BLOCK);
+        FoundationCompostables.register(0.2F, ObjectRegistry.DRIED_GREEN_TEA);
+        FoundationCompostables.register(0.2F, ObjectRegistry.GREEN_TEA_LEAF);
+        FoundationCompostables.register(0.3F, ObjectRegistry.YERBA_MATE_LEAF);
+        FoundationCompostables.register(0.3F, ObjectRegistry.COFFEE_BEANS);
+        FoundationCompostables.register(0.3F, ObjectRegistry.TEA_BLOSSOM);
+        FoundationCompostables.register(0.3F, ObjectRegistry.ROOIBOS_LEAF);
+        FoundationCompostables.register(0.3F, ObjectRegistry.WILD_COFFEE_PLANT);
+        FoundationCompostables.register(0.3F, ObjectRegistry.WILD_ROOIBOS_PLANT);
+        FoundationCompostables.register(0.3F, ObjectRegistry.WILD_YERBA_MATE_PLANT);
+        FoundationCompostables.register(0.3F, ObjectRegistry.HIBISCUS);
+        FoundationCompostables.register(0.3F, ObjectRegistry.LAVENDER);
+        FoundationCompostables.register(0.3F, ObjectRegistry.LAVENDER_BLOSSOM);
+        FoundationCompostables.register(0.5F, ObjectRegistry.DRIED_OOLONG_TEA);
+        FoundationCompostables.register(0.5F, ObjectRegistry.DRIED_BLACK_TEA);
     }
 }

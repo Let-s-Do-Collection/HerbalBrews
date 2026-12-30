@@ -16,6 +16,6 @@
     "id": "herbalbrews:rooibos_tea"
   },
   "effect": "minecraft:regeneration",
-  "effect_duration": 200
+  "effect_duration": 600
 }
 

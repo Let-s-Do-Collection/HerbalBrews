@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "herbalbrews",
   "version": "${version}",
-  "name": "[Let's Do] HerbalBrews",
+  "name": "[Let's Do] Herbal Brews",
   "description": "Brew your bliss – discover new flowers, craft unique stations, and master the art of tea-making.",
   "authors": [
     "satisfy"
@@ -11,10 +11,12 @@
     "MissLilitu"
   ],
   "contact": {
-    "sources": "https://github.com/satisfyu/HerbalBrews",
+    "homepage": "https://www.lets-do.ch",
+    "wiki": "https://lets-do.ch/wiki/herbalbrews/",
+    "sources": "https://github.com/Let-s-Do-Collection/HerbalBrews",
     "issues": "https://github.com/satisfyu/Let-s-Do-Hub"
   },
-  "license": "Custom",
+  "license": "All-Rights-Reserved",
   "icon": "pack.png",
   "environment": "*",
   "entrypoints": {
@@ -35,8 +37,10 @@
     ]
   },
   "depends": {
-    "fabric": "*",
-    "minecraft": ">=1.21.1",
-    "architectury": ">=13.0.8"
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "architectury": ">=13.0.8",
+    "foundation": ">=1.1.5"
   }
 }

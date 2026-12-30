@@ -18,6 +18,6 @@
     "id": "herbalbrews:black_tea"
   },
   "effect": "herbalbrews:tough",
-  "effect_duration": 1800,
+  "effect_duration": 3600,
   "crafting_duration": 20
 }

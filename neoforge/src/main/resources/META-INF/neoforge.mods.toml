@@ -1,42 +1,52 @@
 modLoader = "javafml"
-loaderVersion="[4,)"
-source = "https://github.com/satisfyu/HerbalBrews"
-issueTrackerURL = "https://github.com/satisfyu/Let-s-Do-Hub"
+loaderVersion = "[4,)"
 license = "All Rights Reserved"
+issueTrackerURL = "https://github.com/satisfyu/Let-s-Do-Hub"
 
 [[mixins]]
 config = "herbalbrews-neoforge.mixins.json"
 
 [[mods]]
 modId = "herbalbrews"
-
-version="${mod_version}"
-displayName = "[Let's Do] HerbalBrews"
-
-credits = "MissLilitu"
+version = "${version}"
+displayName = "[Let's Do] Herbal Brews"
 authors = "satisfy"
+credits = "MissLilitu"
+logoFile = "pack.png"
+displayURL = "https://www.lets-do.ch"
 description = '''
 Brew your bliss – discover new flowers, craft unique stations, and master the art of tea-making.
+
+Website: https://www.lets-do.ch
+Wiki: https://lets-do.ch/wiki/herbalbrews/
+Source: https://github.com/Let-s-Do-Collection/HerbalBrews
+Issues: https://github.com/satisfyu/Let-s-Do-Hub
 '''
-logoFile = "pack.png"
 
 [[dependencies.herbalbrews]]
 modId = "neoforge"
-mandatory = true
-versionRange = "[21.1.0,)"
+type = "required"
+versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.herbalbrews]]
 modId = "minecraft"
-mandatory = true
-versionRange = "[1.21.1,)"
+type = "required"
+versionRange = "[1.21.1]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.herbalbrews]]
 modId = "architectury"
-mandatory = true
-versionRange = "[13.0.0,)"
+type = "required"
+versionRange = "[13.0.8,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.herbalbrews]]
+modId = "foundation"
+type = "required"
+versionRange = "[1.1.5,)"
 ordering = "AFTER"
 side = "BOTH"

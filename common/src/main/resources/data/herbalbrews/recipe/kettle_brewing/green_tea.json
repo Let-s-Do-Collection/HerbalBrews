@@ -16,5 +16,5 @@
     "id": "herbalbrews:green_tea"
   },
   "effect": "herbalbrews:balanced",
-  "effect_duration": 1800
+  "effect_duration": 3600
 }

@@ -170,7 +170,7 @@ public class TeaKettleRecipe implements Recipe<RecipeInput> {
 
             if (recipe.effect != null) {
                 registryFriendlyByteBuf.writeBoolean(true);
-                registryFriendlyByteBuf.writeResourceLocation(recipe.effect.toString().contains(":") ? ResourceLocation.parse(recipe.effect.toString().split(":")[1]) : ResourceLocation.withDefaultNamespace("unknown"));
+                registryFriendlyByteBuf.writeResourceLocation(recipe.effect);
                 registryFriendlyByteBuf.writeInt(recipe.effectDuration);
             } else {
                 registryFriendlyByteBuf.writeBoolean(false);

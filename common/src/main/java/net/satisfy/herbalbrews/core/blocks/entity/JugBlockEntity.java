@@ -3,7 +3,6 @@ package net.satisfy.herbalbrews.core.blocks.entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -85,8 +84,8 @@ public class JugBlockEntity extends BlockEntity implements Clearable {
 
     public void applyEffects(LivingEntity user, int durationTicks) {
         for (ItemStack drink : drinks) {
-            if (drink.getItem() instanceof DrinkBlockItem) {
-                PotionContents data = drink.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+            if (drink.getItem() instanceof DrinkBlockItem drinkItem) {
+                PotionContents data = drinkItem.getDrinkContents(drink);
                 if (data.hasEffects()) {
                     data.forEachEffect(mobEffectInstance -> {
                         mobEffectInstance.duration = durationTicks;

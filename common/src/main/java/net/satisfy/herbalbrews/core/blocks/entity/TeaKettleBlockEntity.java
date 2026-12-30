@@ -152,7 +152,7 @@ public class TeaKettleBlockEntity extends BlockEntity implements ImplementedInve
             ItemStack recipeOutput = recipe.getResultItem();
             ItemStack outputSlotStack = this.getItem(OUTPUT_SLOT);
             int outputSlotCount = outputSlotStack.getCount();
-            if (!ItemStack.isSameItem(outputSlotStack, recipeOutput)) return false;
+            if (!ItemStack.isSameItemSameComponents(outputSlotStack, createOutput(recipe))) return false;
             else if (outputSlotCount < this.getMaxStackSize() && outputSlotCount < outputSlotStack.getMaxStackSize()) {
                 return waterLevel >= recipe.getRequiredWater() && heatLevel >= recipe.getRequiredHeat();
             } else {
@@ -183,14 +183,7 @@ public class TeaKettleBlockEntity extends BlockEntity implements ImplementedInve
             }
             if (!ingredientConsumed) return;
         }
-        ItemStack recipeOutput = recipe.assemble();
-        if (recipe.getEffect() != null && recipe.getEffectDuration() > 0) {
-            PotionContents potionContents = recipeOutput.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
-                    .withEffectAdded(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT
-                            .wrapAsHolder(BuiltInRegistries.MOB_EFFECT
-                                    .get(recipe.getEffect())), recipe.getEffectDuration()));
-            recipeOutput.set(DataComponents.POTION_CONTENTS, potionContents);
-        }
+        ItemStack recipeOutput = createOutput(recipe);
         ItemStack outputSlotStack = this.getItem(OUTPUT_SLOT);
         popExp(recipe.getExperience());
         if (outputSlotStack.isEmpty()) setItem(OUTPUT_SLOT, recipeOutput);
@@ -199,6 +192,16 @@ public class TeaKettleBlockEntity extends BlockEntity implements ImplementedInve
         if (waterLevel < 0) waterLevel = 0;
         requiredDuration = recipe.getRequiredDuration();
         cookingTime = 0;
+    }
+
+    private static ItemStack createOutput(TeaKettleRecipe recipe) {
+        ItemStack recipeOutput = recipe.assemble();
+        if (recipe.getEffect() != null && recipe.getEffectDuration() > 0) {
+            BuiltInRegistries.MOB_EFFECT.getHolder(recipe.getEffect()).ifPresent(effect ->
+                    recipeOutput.set(DataComponents.POTION_CONTENTS, recipeOutput.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
+                            .withEffectAdded(new MobEffectInstance(effect, recipe.getEffectDuration()))));
+        }
+        return recipeOutput;
     }
 
     private ItemStack getRemainderItem(ItemStack stack) {

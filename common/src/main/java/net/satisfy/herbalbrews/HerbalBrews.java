@@ -7,6 +7,7 @@ public class HerbalBrews {
     public static final String MOD_ID = "herbalbrews";
 
     public static void init() {
+        CompostableRegistry.registerCompostable();
         ObjectRegistry.init();
         EntityTypeRegistry.init();
         EffectRegistry.init();
